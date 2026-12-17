@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex justify-center items-center">
+
+    <div class="bg-white p-6 rounded-lg shadow-md w-96">
+
+        <h1 class="text-2xl font-bold text-center mb-5">
+            My To-Do List
+        </h1>
+
+        <!-- Input and Add Button -->
+        <div class="flex gap-2 mb-5">
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter a task..."
+                class="border p-2 rounded w-full outline-none"
+            >
+
+            <button
+                onclick="addTask()"
+                class="bg-blue-500 text-white px-4 rounded hover:bg-blue-600"
+            >
+                Add
+            </button>
+        </div>
+
+        <!-- Task List -->
+        <ul id="taskList" class="space-y-3">
+        </ul>
+
+    </div>
+
+    <script>
+        function addTask() {
+            // Get the task entered by the user
+            let task = document.getElementById("taskInput").value;
+
+            // Check if the input is empty
+            if (task === "") {
+                alert("Please enter a task");
+            } else {
+                // Create a new list item
+                let li = document.createElement("li");
+
+                // Add the task to the list item
+                li.textContent = task;
+
+                // Add some styling
+                li.className = "bg-gray-100 p-3 rounded flex justify-between items-center";
+
+                // Create a delete button
+                let deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.className = "bg-red-500 text-white px-2 py-1 rounded";
+
+                // Delete the task when clicked
+                deleteBtn.onclick = function() {
+                    li.remove();
+                };
+
+                // Add delete button to the list item
+                li.appendChild(deleteBtn);
+
+                // Add the list item to the task list
+                document.getElementById("taskList").appendChild(li);
+
+                // Clear the input field
+                document.getElementById("taskInput").value = "";
+            }
+        }
+    </script>
+
+</body>
+</html>
